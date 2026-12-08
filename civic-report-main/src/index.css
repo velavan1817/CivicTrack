@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-syne: "Syne", sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+
+  --color-setu-primary: #176B5B;
+  --color-setu-primary-hover: #125649;
+  --color-setu-accent: #E07A4E;
+  --color-setu-accent-hover: #C9663D;
+  --color-setu-soft: #DCEFEA;
+  --color-setu-surface: #F7FAF9;
+  --color-setu-bg: #FFFFFF;
+  --color-setu-text: #1F2A28;
+  --color-setu-text-muted: #5C726E;
+  --color-setu-border: #BFD9D2;
+}
+
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F7FAF9;
+  --bg-card: #FFFFFF;
+  --border-card: #BFD9D2;
+  --text-primary: #1F2A28;
+  --text-secondary: #5C726E;
+}
+
+@layer base {
+  html, body {
+    min-height: 100%;
+    font-family: var(--font-outfit), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #1F2A28;
+    background-color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-syne {
+    font-family: var(--font-syne), 'Outfit', sans-serif;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F7FAF9;
+}
+::-webkit-scrollbar-thumb {
+  background: #BFD9D2;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #176B5B;
+}
+
+/* Clean Card & Surface utilities */
+.glass-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(191, 217, 210, 0.75);
+  box-shadow: 0 1px 2px rgba(23, 107, 91, 0.04);
+}
+
+.glass-nav {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(191, 217, 210, 0.55);
+}
+
+.bg-mesh {
+  background-color: #FFFFFF;
+}
+
+/* Entrance & Orbit Animations */
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbitRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes coreBreathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 14px -2px rgba(23, 107, 91, 0.18);
+  }
+  50% {
+    transform: scale(1.025);
+    box-shadow: 0 6px 20px 0px rgba(23, 107, 91, 0.28);
+  }
+}
+
+@keyframes pulseLive {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.7; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeInSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-orbit-rotate {
+  animation: orbitRotate 4s linear infinite;
+}
+
+.animate-core-breathe {
+  animation: coreBreathe 3.5s ease-in-out infinite;
+}
+
+.status-live {
+  animation: pulseLive 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.toast-enter {
+  animation: slideInRight 0.3s ease forwards;
+}
+
+/* Clean Light Form Inputs */
+.form-input-dark,
+.form-input-light {
+  background-color: #FFFFFF;
+  border: 1px solid #BFD9D2;
+  color: #1F2A28;
+  border-radius: 0.625rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  transition: all 0.15s ease;
+  width: 100%;
+}
+.form-input-dark:focus,
+.form-input-light:focus {
+  outline: none;
+  border-color: #176B5B;
+  box-shadow: 0 0 0 3px rgba(23, 107, 91, 0.16);
+  background-color: #FFFFFF;
+}
+.form-input-dark::placeholder,
+.form-input-light::placeholder {
+  color: rgba(92, 114, 110, 0.65);
+}
